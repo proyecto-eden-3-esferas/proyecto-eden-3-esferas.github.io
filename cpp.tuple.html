@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Tuples with std::tuple</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" type="text/css" href="stylesheet.en.css"/>
+    <meta name="description" content="Structured Binding in C++"/>
+    <!--
+    <meta name="keywords" content="KW1, KW2, KW3"/>
+    -->
+  </head>
+  <body lang="en" class="computing">
+    <nav>
+    <!--
+      <p><a href="A_PAGE.html">LINK_TEXT</a></p>
+      <p><a rel="next" href="NEXT_PAGE.html">LINK_TEXT</a></p>
+      -->
+      <div>
+        <p><a            href="cpp.structured-binding.html">Structured Binding in C++</a></p>
+        <p><a            href="cpp.html">The C++ Programming Language</a></p>
+        <p><a            href="cpp.core-types.html">C++ Core Types</a></p>
+        <p><a rel="prev" href="cpp.initialization-of-vars.html">Initialization of Variables in C++</a></p>
+        <p><a rel="next" href="cpp.aggregate-initialization.html">Aggregate Initialization in C++</a></p>
+      </div>
+      <div>
+        <p><a            href="cpp.classes.html">OOP in C++: Classes</a></p>
+        <p><a            href="cpp.functions.html">Functions in C++</a></p>
+        <p><a            href="cpp.type-aliases.html">Type Aliases in C++</a></p>
+      </div>
+      <div>
+        <p><a href="cpp.bind.html">C++ <code>std::bind(<var>f</var>, <var>ARGS</var>)</code></a></p>
+      </div>
+    </nav>
+
+    <main>
+      <h1>Tuples (<code>std::tuple</code>)</h1>
+      <p> A <dfn>tuple</dfn> is an object capable to hold a collection of elements. Each element can be of a different type.</p>
+      <pre>template &lt;class... Types&gt; class tuple;</pre>
+      <p>Its template parameters are a list of types used for the elements, in the same order as they are going to be ordered in the tuple.</p>
+
+      <p>Here is an example:</p>
+      <pre>#include &lt;iostream&gt;     // std::cout
+#include &lt;tuple&gt;        // std::tuple, std::get, std::tie, std::ignore
+
+int main ()
+{
+  std::tuple&lt;int,char&gt; foo (10,'x');
+  auto bar = std::make_tuple ("test", 3.1, 14, 'y');
+
+  std::get&lt;2&gt;(bar) = 100;                                    // access element
+
+  int myint; char mychar;
+
+  std::tie (myint, mychar) = foo;                            // unpack elements
+  std::tie (std::ignore, std::ignore, myint, mychar) = bar;  // unpack (with ignore)
+
+  mychar = std::get&lt;3&gt;(bar);
+
+  std::get&lt;0&gt;(foo) = std::get&lt;2&gt;(bar);
+  std::get&lt;1&gt;(foo) = mychar;
+
+  std::cout &lt;&lt; "foo contains: ";
+  std::cout &lt;&lt; std::get&lt;0&gt;(foo) &lt;&lt; ' ';
+  std::cout &lt;&lt; std::get&lt;1&gt;(foo) &lt;&lt; '\n';
+
+  return 0;
+}</pre>
+
+      <p>...</p>
+
+      <section>
+        <h2>Construction (Also <a target="_blank" href="https://cplusplus.com/reference/tuple/make_tuple/"><code>std::make_tuple</code></a>)</h2>
+
+        <pre>constexpr tuple();
+
+tuple (const tuple&amp; tpl) = default;
+tuple (tuple&amp;&amp; tpl) = default; // copy / move (2)
+
+template &lt;class... UTypes&gt;  tuple (const tuple&lt;UTypes...&gt;&amp; tpl);template &lt;class... UTypes&gt;  tuple (tuple&lt;UTypes...&gt;&amp;&amp; tpl); // implicit conversion (3)
+
+explicit tuple (const Types&amp;... elems);template &lt;class... UTypes&gt;  explicit tuple (UTypes&amp;&amp;... elems); // initialization (4)
+
+template &lt;class U1, class U2&gt;  tuple (const pair&lt;U1,U2&gt;&amp; pr);template &lt;class U1, class U2&gt;  tuple (pair&lt;U1,U2&gt;&amp;&amp; pr); // conversion from pair (5)
+
+template&lt;class Alloc&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc);template&lt;class Alloc&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, const tuple&amp; tpl);template&lt;class Alloc&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, tuple&amp;&amp; tpl);template&lt;class Alloc,class... UTypes&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, const tuple&lt;UTypes...&gt;&amp; tpl);template&lt;class Alloc, class... UTypes&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, tuple&lt;UTypes...&gt;&amp;&amp; tpl);template&lt;class Alloc&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, const Types&amp;... elems);template&lt;class Alloc, class... UTypes&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, UTypes&amp;&amp;... elems);template&lt;class Alloc, class U1, class U2&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, const pair&lt;U1,U2&gt;&amp; pr);template&lt;class Alloc, class U1, class U2&gt;  tuple (allocator_arg_t aa, const Alloc&amp; alloc, pair&lt;U1,U2&gt;&amp;&amp; pr); // allocator (6)</pre>
+        <p>An example:</p>
+        <pre>// tuple constructors
+#include &lt;iostream&gt;     // std::cout
+#include &lt;utility&gt;      // std::make_pair
+#include &lt;tuple&gt;        // std::tuple, std::make_tuple, std::get
+
+int main ()
+{
+  std::tuple&lt;int,char&gt; first;                             // default
+  std::tuple&lt;int,char&gt; second (first);                    // copy
+  std::tuple&lt;int,char&gt; third (std::make_tuple(20,'b'));   // move
+  std::tuple&lt;long,char&gt; fourth (third);                   // implicit conversion
+  std::tuple&lt;int,char&gt; fifth (10,'a');                    // initialization
+  std::tuple&lt;int,char&gt; sixth (std::make_pair(30,'c'));    // from pair / move
+
+  std::cout &lt;&lt; "sixth contains: " &lt;&lt; std::get&lt;0&gt;(sixth);
+  std::cout &lt;&lt; " and " &lt;&lt; std::get&lt;1&gt;(sixth) &lt;&lt; '\n';
+
+  return 0;
+}</pre>
+        <p>Output:</p>
+        <pre></pre>
+      </section>
+
+      <section>
+        <h2>Global <code>std::get&lt;INDEX&gt;(<var>myTuple</var>)</code></h2>
+        <pre>template &lt;size_t I, class... Types&gt;typename tuple_element&lt; I, tuple&lt;Types...&gt; &gt;::type&amp; get(tuple&lt;Types...&gt;&amp; tpl) noexcept; // (1)
+template &lt;size_t I, class... Types&gt;typename tuple_element&lt; I, tuple&lt;Types...&gt; &gt;::type&amp;&amp; get(tuple&lt;Types...&gt;&amp;&amp; tpl) noexcept; // (2)
+template &lt;size_t I, class... Types&gt;typename tuple_element&lt; I, tuple&lt;Types...&gt; &gt;::type const&amp; get(const tuple&lt;Types...&gt;&amp; tpl) noexcept; // (3)</pre>
+        <p><code>std::get&lt;INDEX&gt;(<var>myTuple</var>)</code> returns a reference to the INDEXth element of tuple <var>myTuple</var>.</p>
+        <p>Version (2), which takes an rvalue reference of a tuple as argument, applies <code>std::forward</code> to the returned element.</p>
+        <p>Version (3), which takes a const tuple as argument, returns a const reference to the element.</p>
+        <hr/>
+        <p><code>std::get</code> can also be used on tuple-like objects like <code>std::pair</code> and <code>std::array</code></p>.
+        <aside>Notice that get uses a template parameter, <var>INDEX</var>, to determine which element to be gotten. Template parameters must be <code>constexpr</code> (compile-time const values).</aside>
+        <p>An example:</p>
+        <pre>#include &lt;iostream&gt;
+#include &lt;tuple&gt;
+
+int main ()
+{
+  std::tuple&lt;int,char&gt; mytuple (10,'a');
+
+  std::get&lt;0&gt;(mytuple) = 20;
+
+  std::cout &lt;&lt; "mytuple contains: ";
+  std::cout &lt;&lt; std::get&lt;0&gt;(mytuple) &lt;&lt; " and " &lt;&lt; std::get&lt;1&gt;(mytuple);
+  std::cout &lt;&lt; std::endl;
+
+  return 0;
+}</pre>
+      </section>
+
+      <!--
+      <section>
+        <h2>*</h2>
+        <pre></pre>
+        <p></p>
+        <pre></pre>
+      </section>
+      -->
+
+    </main>
+
+  </body>
+
+</html>

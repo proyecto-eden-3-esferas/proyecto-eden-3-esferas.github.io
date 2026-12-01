@@ -1,4 +1,48 @@
+# Write *cpp.stl.tie.html*
+From https://cplusplus.com/reference/tuple/tie/
+and link to it from
+- cpp.structured-binding.html
+- cpp.tuple.html
 
+# A Relational DataBase with a Graph Structure through ID Fields
+Shoud we define a primary key at all?
+```
+CREATE TABLE graph_links (
+  from int NOT NULL,
+  to   int NOT NULL
+  INDEX idx_from (from),
+  INDEX idx_to   (to)
+)
+```
+
+# Concrete
+<blockquote>
+  <p>Concrete is ubiquitous and unique. Indeed, there are no alternatives to concrete as a volume construction material. This raises important questions of how concrete should be designed and constructed for cost effective use in the short and long-term, and yet encourage further radical development. Equally, it must also be environmentally-friendly during manufacture and in its aesthetic presentation in structures.</p>
+</blockquote>
+<blockquote>
+  <p>Traditional concrete isn't sustainable as-is because cement production generates roughly 7–8% of global CO₂ emissions, though low-carbon and recycled mixes can make it much greener.</p>
+  <p>Why Traditional Concrete Has a Big Footprint</p>
+  <ul>
+    <li><strong>High emissions.</strong> Making cement requires heating raw materials to high temperatures and triggers a chemical reaction that releases CO₂ directly.</li>
+    <li><strong>Resource strain.</strong> It uses massive amounts of water, sand, gravel, and limestone.</li>
+  </ul>
+</blockquote>
+
+# Contrato entre FRANCISCO FERNANDEZ-VICTORIA HERNANDEZ y TotalEnergies con Ref. 01597088
+( Salvado en documento Contrato\ entre\ FRANCISCO\ FERNANDEZ-VICTORIA\ HERNANDEZ\ y\ TotalEnergies\ con\ Ref.\ 01597088.pdf)
+
+# Naturaleza y automatización
+<p>El Lobo es el Puente que conecta una Naturaleza Virgen aparentemente superada por una Automatización apabullante, innegable y eficientísima.
+
+# Free Static / Dynamic Subdomain Hosts
+- Netlify / Vergel
+- Wix
+
+Free Hosting Options with Free Subdomains:
+- Infinity Free
+- Bytehost
+- Aeonsfree
+- Biz.tc
 
 # PostgreSQL as an Object-Oriented DBMS
 
