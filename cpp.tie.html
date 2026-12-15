@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>std::tie(arguments) (C++)</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" type="text/css" href="stylesheet.en.css"/>
+    <meta name="description" content="std::tie(arguments) (C++)"/>
+    <!--
+    <meta name="keywords" content="KW1, KW2, KW3"/>
+    -->
+  </head>
+  <body lang="en" class="computing">
+    <nav>
+    <!--
+      <p><a href="A_PAGE.html">LINK_TEXT</a></p>
+      <p><a rel="next" href="NEXT_PAGE.html">LINK_TEXT</a></p>
+      -->
+      <div>
+        <p><a            href="cpp.html">The C++ Programming Language</a></p>
+        <p><a            href="cpp.core-types.html">C++ Core Types</a></p>
+        <p><a rel="prev" href="cpp.initialization-of-vars.html">Initialization of Variables in C++</a></p>
+        <p><a rel="next" href="cpp.aggregate-initialization.html">Aggregate Initialization in C++</a></p>
+      </div>
+      <div>
+        <p><a            href="cpp.tuple.html">Tuples (<code>std::tuple</code>)</a></p>
+        <p><a            href="cpp.structured-binding.html">Structured Binding</a></p>
+        <p><a            href="cpp.classes.html">OOP in C++: Classes</a></p>
+        <p><a            href="cpp.functions.html">Functions in C++</a></p>
+        <p><a            href="cpp.type-aliases.html">Type Aliases in C++</a></p>
+      </div>
+      <div>
+        <p><a href="cpp.bind.html">C++ <code>std::bind(<var>f</var>, <var>ARGS</var>)</code></a></p>
+      </div>
+    </nav>
+
+    <main>
+      <h1><code>std::tie(<var>comma-separated-arguments</var>)</code> (C++)</h1>
+      <pre>template&lt;class... Types&gt;  constexpr tuple&lt;Types&amp;...&gt; tie (Types&amp;... args) noexcept;</pre>
+      <p><code>std::tie</code> ties arguments to tuple elements. It constructs a tuple object whose elements are references to the arguments in args, in the same order. This allows a set of objects to act as a <a target="_blank" href="cpp.tuple.html">tuple</a>, which is especially useful to unpack tuple objects.</p>
+      <p>The special constant <code>std::ignore</code> can be used to specify elements of a tuple to be ignored instead of tied to a specific object.</p>
+      <p>An Example:</p>
+      <pre>// packing/unpacking tuples
+#include &lt;iostream&gt;     // std::cout
+#include &lt;tuple&gt;        // std::tuple, std::make_tuple, std::tie
+
+int main ()
+{
+  int myint;
+  char mychar;
+
+  std::tuple&lt;int,float,char&gt; mytuple;
+
+  mytuple = std::make_tuple (10, 2.6, 'a');          // packing values into tuple
+
+  std::tie (myint, std::ignore, mychar) = mytuple;   // unpacking tuple into variables
+
+  std::cout &lt;&lt; "myint contains: " &lt;&lt; myint &lt;&lt; '\n';
+  std::cout &lt;&lt; "mychar contains: " &lt;&lt; mychar &lt;&lt; '\n';
+
+  return 0;
+}</pre>
+      <!--
+      <section>
+        <h2>*</h2>
+        <pre></pre>
+        <p></p>
+        <pre></pre>
+      </section>
+      -->
+
+    </main>
+
+  </body>
+
+</html>

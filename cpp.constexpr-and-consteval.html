@@ -85,7 +85,7 @@ constexpr double mm1 { inchToMm(const_inch) }; // at compile time</pre>
         <pre>double dynamic_inch { 8.0 };
 double mm2 { inchToMm(dynamic_inch) }; // at run time</pre>
         <p>If you really want the guarantee that a function is always evaluated at compile time, you need to use the <code>consteval</code> keyword to turn a function into an immediate function. The inchToMm() function can be changed as follows:</p>
-        <pre>constevaldouble inchToMm(double inch) { return inch * 25.4; }</pre>
+        <pre>consteval double inchToMm(double inch) { return inch * 25.4; }</pre>
         <p>Now, the call to inchToMm() in the definition of mm1 earlier still compiles fine and results in compile-time evaluation. However, the call in the definition of mm2 now results in a compilation error because it cannot be evaluated at compile time.</p>
         <h4>C++23</h4>
         <p>An immediate function can be called only during constant evaluation. For example, suppose you have the following immediate function:</p>

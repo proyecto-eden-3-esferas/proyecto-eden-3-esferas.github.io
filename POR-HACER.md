@@ -1,4 +1,27 @@
-# Write *cpp.stl.tie.html*
+# TotalEnergies
+## Recibos Geo Alternativa SL
+- 03 diciembre: -39,31€
+- 03 diciembre: -79,12€
+- 05 noviembre: -59,86€
+- 07 octubre: -35,92€
+- 05 octubre: -50,53€
+- 14 septiembre: -6,45€
+- 04 septiembre: -11,17€
+## Recibos XXI
+- 11 septiembre: -40,41€
+- 04 septiembre: -12,08€
+- 20 agosto: - 24,87€
+- 22 julio: -20,34€
+- 02 julio: -13,48€
+- 19 junio: -19,66€
+## Tels Dpto Calidad:
+- 658806873
+- 918338595
+## Contrato entre FRANCISCO FERNANDEZ-VICTORIA HERNANDEZ y TotalEnergies con Ref. 01597088
+( Salvado en documento ~/Dowloads/Contrato\ entre\ FRANCISCO\ FERNANDEZ-VICTORIA\ HERNANDEZ\ y\ TotalEnergies\ con\ Ref.\ 01597088.pdf)
+
+
+# Write *cpp.tie.html*
 From https://cplusplus.com/reference/tuple/tie/
 and link to it from
 - cpp.structured-binding.html
@@ -28,8 +51,6 @@ CREATE TABLE graph_links (
   </ul>
 </blockquote>
 
-# Contrato entre FRANCISCO FERNANDEZ-VICTORIA HERNANDEZ y TotalEnergies con Ref. 01597088
-( Salvado en documento Contrato\ entre\ FRANCISCO\ FERNANDEZ-VICTORIA\ HERNANDEZ\ y\ TotalEnergies\ con\ Ref.\ 01597088.pdf)
 
 # Naturaleza y automatización
 <p>El Lobo es el Puente que conecta una Naturaleza Virgen aparentemente superada por una Automatización apabullante, innegable y eficientísima.

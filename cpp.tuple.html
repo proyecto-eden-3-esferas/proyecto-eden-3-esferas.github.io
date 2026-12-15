@@ -18,6 +18,7 @@
       -->
       <div>
         <p><a            href="cpp.structured-binding.html">Structured Binding in C++</a></p>
+        <p><a            href="cpp.tie.html"><code>std::tie(<var>comma-separated-arguments</var>)</code></a></p>
         <p><a            href="cpp.html">The C++ Programming Language</a></p>
         <p><a            href="cpp.core-types.html">C++ Core Types</a></p>
         <p><a rel="prev" href="cpp.initialization-of-vars.html">Initialization of Variables in C++</a></p>
@@ -135,6 +136,51 @@ int main ()
 
   return 0;
 }</pre>
+      </section>
+
+      <section>
+        <h2><code>tuple_element&lt; <var>INDEX</var>, tuple&lt;Types...> >::type</code></h2>
+        <p><code>tuple_element&lt; <var>INDEX</var>, tuple&lt;Types...> >::type</code> is the type of the <var>INDEX</var>th element in the tuple.</p>
+        <pre></pre>
+      </section>
+
+      <section>
+        <h2><code>std::tuple_size&lt;std::tuple&lt;</code></h2>
+        <p>(Defined in header &lt;tuple&gt;.)</p>
+
+
+
+
+
+
+
+
+
+        <pre>template&lt; class... Types >
+struct tuple_size&lt; std::tuple&lt;Types...> >
+    : std::integral_constant&lt;std::size_t, sizeof...(Types)> {};</pre>
+        <p>(since C++11)</p>
+        <p>Provides access to the number of elements in a <code>std::tuple</code> as a compile-time constant expression.</p>
+        <p>An <strong>example</strong>:</p>
+        <pre>#include &lt;iostream>
+#include &lt;tuple>
+
+template &lt;class T>
+void test(T value)
+{
+    int a[std::tuple_size_v&lt;T>]; // can be used at compile time
+
+    std::cout &lt;&lt; std::tuple_size&lt;T>{} &lt;&lt; ' ' // or at run time
+              &lt;&lt; sizeof a &lt;&lt; ' '
+              &lt;&lt; sizeof value &lt;&lt; '\n';
+}
+
+int main()
+{
+    test(std::make_tuple(1, 2, 3.14));
+}</pre>
+        <p>Possible output:</p>
+        <pre>3 12 16</pre>
       </section>
 
       <!--
