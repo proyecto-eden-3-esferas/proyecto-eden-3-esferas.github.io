@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>conditional &amp; enable_if</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" type="text/css" href="stylesheet.en.css"/>
+    <meta name="description" content="std::conditional and std::enable_if&lt;T,S&gt; &lt;type_traits&gt;"/>
+    <!--
+    <meta name="keywords" content="KW1, KW2, KW3"/>
+
+    <meta name="author" content="AUTHOR"/>
+    <meta name="FIELD_NAME" content="FIELD_VALUE"/>
+    -->
+  </head>
+  <body lang="en" class="computing">
+    <nav>
+      <div>
+        <p><a rel="prev" href="cpp.type_traits.html">Handling Type with <code>&lt;type_traits&gt;</code></a></p>
+        <p><a            href="cpp.traits.html">(Implementing) Trait Classes in C++</a> </p>
+        <p><a            href="cpp.decay.html">C++ <code>std::decay&lt;<var>T</var>&gt;</code> Structure for Stripping Types</a></p>
+      </div>
+      <div>
+        <p><a            href="cpp.stl.html">The C++ Standad Template Library (STL)</a></p>
+        <p><a            href="cpp.templates.html">C++ Generics (Templates)</a></p>
+        <p><a rel="next" href="cpp.std-concepts.html">C++ Standard Library Concepts</a></p>
+      </div>
+    </nav>
+    <main>
+      <h1><code>std::enable_if&lt;T,S&gt;</code> in &lt;type_traits&gt;</h1>
+
+      <section id="conditional">
+        <h2><code>std::conditional&lt;CONDITION,T,F&gt;</code> in &lt;type_traits&gt;</h2>
+        <pre>template &lt;bool <var>Cond</var>, class <var>T</var>, class <var>F</var>&gt; struct conditional;</pre>
+        <p>Yields either <var>T</var> or <var>F</var>, depending on whether <var>Cond</var> is true or false. If <var>Cond</var> is true, member type <code>conditional::type</code> is defined as an alias of <var>T</var>. If <var>Cond</var> is false, member type <code>conditional::type</code> is defined as an alias of <var>F</var>.</p>
+        <p>An example:</p>
+        <pre>// conditional example
+#include &lt;iostream&gt;
+#include &lt;type_traits&gt;
+
+int main() {
+
+  short int i = 1;    // code does not compile if type of i is not integral
+
+  typedef std::conditional&lt;true,int,float&gt;::type A;                      // int
+  typedef std::conditional&lt;false,int,float&gt;::type B;                     // float
+  typedef std::conditional&lt;std::is_integral&lt;A&gt;::value,long,int&gt;::type C; // long
+  typedef std::conditional&lt;std::is_integral&lt;B&gt;::value,long,int&gt;::type D; // int
+
+  std::cout &lt;&lt; std::boolalpha;
+  std::cout &lt;&lt; "typedefs of int:" &lt;&lt; std::endl;
+  std::cout &lt;&lt; "A: " &lt;&lt; std::is_same&lt;int,A&gt;::value &lt;&lt; std::endl;
+  std::cout &lt;&lt; "B: " &lt;&lt; std::is_same&lt;int,B&gt;::value &lt;&lt; std::endl;
+  std::cout &lt;&lt; "C: " &lt;&lt; std::is_same&lt;int,C&gt;::value &lt;&lt; std::endl;
+  std::cout &lt;&lt; "D: " &lt;&lt; std::is_same&lt;int,D&gt;::value &lt;&lt; std::endl;
+
+  return 0;
+}</pre>
+        <p>Output:</p>
+        <pre>typedefs of int:
+A: true
+B: false
+C: false
+D: true</pre>
+
+      </section>
+
+      <section id="enable_if">
+        <h2><code>std::enable_if&lt;T,S&gt;</code> in &lt;type_traits&gt;</h2>
+        <pre>template &lt;bool <var>Cond</var>, class <var>T</var> = void&gt; struct enable_if;</pre>
+        <p>The type <var>T</var> is enabled as member type <code>enable_if::type</code> if <var>Cond</var> is true. Otherwise, <code>enable_if::type</code> is not defined and instantiation does not take place.</p>
+        <p>An example showing two ways of using <code>enable_if</code></p>
+        <pre>// enable_if example: two ways of using enable_if
+#include &lt;iostream&gt;
+#include &lt;type_traits&gt;
+
+// 1. the return type (bool) is only valid if T is an integral type:
+template &lt;class T&gt;
+typename std::enable_if&lt;std::is_integral&lt;T&gt;::value,bool&gt;::type
+  is_odd (T i) {return bool(i%2);}
+
+// 2. the second template argument is only valid if T is an integral type:
+template &lt; class T,
+           class = typename std::enable_if&lt;std::is_integral&lt;T&gt;::value&gt;::type&gt;
+bool is_even (T i) {return !bool(i%2);}
+
+int main() {
+
+  short int i = 1;    // code does not compile if type of i is not integral
+
+  std::cout &lt;&lt; std::boolalpha;
+  std::cout &lt;&lt; "i is odd: " &lt;&lt; is_odd(i) &lt;&lt; std::endl;
+  std::cout &lt;&lt; "i is even: " &lt;&lt; is_even(i) &lt;&lt; std::endl;
+
+  return 0;
+}</pre>
+        <p>Output:</p>
+        <pre>i is odd: true
+i is even: false</pre>
+      </section>
+
+    </main>
+  </body>
+</html>
