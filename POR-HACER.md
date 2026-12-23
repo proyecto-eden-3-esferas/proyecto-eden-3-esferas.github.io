@@ -1,12 +1,23 @@
 # TotalEnergies
 ## Recibos Geo Alternativa SL
+- 21 diciembre: -106,52
+- 21 diciembre:  -42,82
+
+- 17 diciembre:   -6.00
+- 15 diciembre:  -23,49
+- 15 diciembre:   -6,33
+
 - 03 diciembre: -39,31€
 - 03 diciembre: -79,12€
+
 - 05 noviembre: -59,86€
+
 - 07 octubre: -35,92€
 - 05 octubre: -50,53€
+
 - 14 septiembre: -6,45€
 - 04 septiembre: -11,17€
+
 ## Recibos XXI
 - 11 septiembre: -40,41€
 - 04 septiembre: -12,08€
