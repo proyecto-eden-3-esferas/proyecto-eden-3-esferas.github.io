@@ -1,5 +1,18 @@
-# TotalEnergies
+# estado#anonimato
+<p>El Estado se basa en el anonimato...</p>
+
+# Contratos de luz y gas:
+- Electricidad: ES0021000013258073JL0F
+- Gas:          ES0234202001363587YF
+# Podo teléfono:
+- Podo: 1/12/2026 -10/12/2026: 17,67€ (Luz Simple Postpago: factura H20462756 )
+- Podo. 26/11/2026 -26/11/2026 Geoasistencia
 ## Recibos Geo Alternativa SL
+Podo_2026-12-00_euros.pdf
+(Adeudo directo Sepa: 91 4133111)
+
+- 24 diciembre:  062,14
+
 - 21 diciembre: -106,52
 - 21 diciembre:  -42,82
 
